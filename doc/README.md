@@ -10,5 +10,7 @@ This `doc/` folder sits **outside** the submission folder (`public-health-enviro
    - Part-by-part and line-by-line explanation of [fetch_data.py](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/fetch_data.py) in plain English, plus **TA Oral Q&A ("What-If" questions)** so any team member can explain every line.
 3. [02_raw_data_origins_and_how_they_connect.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/02_raw_data_origins_and_how_they_connect.md)
    - Exact origin URLs and licenses for every file in `data/raw/`, a real **Egypt (2014)** walkthrough showing how the CSV and JSON files connect together, and proof against [CS414_Semester_Project_Guidelines.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/CS414_Semester_Project_Guidelines.md) that this matches Track 8 word-for-word.
+4. [03_code_explained_step2_loading_and_audit.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/03_code_explained_step2_loading_and_audit.md)
+   - Complete cell-by-cell and line-by-line guide to **Section 1 of [notebook.ipynb](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/notebook.ipynb)** (Research Question, Reproducible Setup, Offline-First Batch Loading, JSON Flattening, and Before-Cleaning Data Audit Tables), plus TA "What-If" oral exam Q&A.
 
 *(As we build `notebook.ipynb` in upcoming steps — Cleaning, Merging, Imputation, Statistics, Charts, and Ethics — a matching numbered guide `03_...`, `04_...`, etc. will be added here for every code section!)*

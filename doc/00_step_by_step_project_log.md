@@ -53,6 +53,22 @@ Created the `doc/` workspace folder containing:
 
 ---
 
+## Step 2 — Virtual Environment, Notebook Section 1 & Pre-Cleaning Audit (Completed: 9 Dec 2026)
+
+### What We Did
+1. Created `.venv` outside the submission directory (`/Users/macbookpro/Desktop/DataSciencePRoject/.venv`) and installed all required packages (`pandas 3.1.2`, `numpy 2.5.5`, `scipy 1.18.1`, `scikit-learn 1.9.1`, `matplotlib 3.11.2`, `seaborn 0.13.2`, `missingno 0.5.2`, `requests 2.34.2`, `jupyter 1.1.1`, `ipykernel 7.4.0`), recording tested versions in [requirements.txt](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/requirements.txt).
+2. Created **Section 1** of [notebook.ipynb](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/notebook.ipynb) (Cells 1–6):
+   - Stated the specific, testable research question, formal $H_0 / H_1$ hypotheses, and data provenance table.
+   - Configured deterministic `RANDOM_SEED = 42` and strictly relative paths (`Path("data/raw")`, `Path("data/processed")`).
+   - Built an offline-first loader (`load_or_fetch_wb_json`) and JSON flattener (`flatten_raw_wb_indicator`, `flatten_raw_wb_countries_meta`) that read directly from `data/raw/` without repeating live API calls.
+   - Built reusable audit functions (`summarize_datasets_audit` and `build_column_audit_table`) and generated **Table 1A** (Dataset-Level Pre-Cleaning Overview), **Table 1B** (22-Column WHO Pre-Cleaning Audit), and **Cross-Source Integration Diagnostics** (`8` whitespace-broken headers, `2,563` missing WHO cells, `79` World Bank non-country aggregate entries, string `date` dtype, and `30` mismatched WHO country names).
+3. Added complete cell-by-cell and line-by-line documentation in [03_code_explained_step2_loading_and_audit.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/03_code_explained_step2_loading_and_audit.md).
+
+### How We Verified Step 2
+- Executed `jupyter nbconvert --to notebook --execute --inplace notebook.ipynb` from a completely fresh kernel: all code cells (`execution_count` 1, 2, 3) ran top-to-bottom with exit code `0`, zero warnings/errors, and `[LOCAL CACHE]` hits on all raw JSON files.
+
+---
+
 ## Running AI-Use Log (Ready for Final Report Appendix)
 
 > Per Section 5 of the guidelines, keep this table updated so you can paste or adapt it directly into the **AI-Use Log Appendix** of your final report.
@@ -60,11 +76,11 @@ Created the `doc/` workspace folder containing:
 | Step / Date | AI Tool Used | Task Requested | What We Checked / Modified | How We Verified It |
 |---|---|---|---|---|
 | Step 1 (9 Dec 2026) | Antigravity AI Assistant | Write a batch Python script (`fetch_data.py`) to download and locally cache the WHO Life Expectancy CSV and World Bank REST API v2 indicators (`EN.ATM.PM25.MC.M3`, `SP.URB.TOTL.IN.ZS`, `SH.MED.BEDS.ZS`, and country metadata) for 2000–2015 without per-row API calls or hardcoded absolute paths. | Verified relative `Path(__file__).resolve().parent / "data" / "raw"` paths, ensured `# AI-assisted` header comment is present, and added payload validation (`has_valid_wb_records`) to confirm non-null indicator values before saving. | Ran `fetch_data.py` once online to populate `data/raw/`, audited row counts (`2,938` CSV rows; `4,256` JSON records per indicator), and re-ran offline to confirm `[CACHE HIT]` behavior with zero network calls. |
+| Step 2 (9 Dec 2026) | Antigravity AI Assistant | Structure Section 1 of `notebook.ipynb`: offline-first JSON-to-DataFrame loader and reusable pre-cleaning data-audit functions (`summarize_datasets_audit`, `build_column_audit_table`). | Verified `# AI-assisted` comments on code cells, confirmed raw types/nulls/aggregates were kept uncleaned for an honest baseline audit, and used `repr(col)` so trailing/double whitespace defects in WHO headers are explicitly visible. | Executed `notebook.ipynb` from a clean Jupyter kernel (`nbconvert --execute`) and verified counts (`2,938 × 22` WHO rows, `8` header space defects, `2,563` missing WHO cells, `79` WB aggregates, `30` unmatched country names). |
 
 ---
 
 ## Upcoming Steps (Pending Your Approval Before Each Step)
-- **Step 2:** Set up virtual environment, create `notebook.ipynb` Section 1 (Testable Research Question, Raw Data Loading from `data/raw/`, and Pre-Cleaning Data Audit Tables), and add `doc/03_code_explained_step2_loading_and_audit.md`.
 - **Step 3:** Programmatic Cleaning of Source A (WHO CSV) & Source B (World Bank JSONs) + Country Name Harmonization + Programmatic Merge + Post-Cleaning Data Audit Table (`doc/04_...`).
 - **Step 4:** Missing-Value Visualization (`missingno`) & Imputation Benchmark (`Deletion` vs `SimpleImputer` vs scaled `KNNImputer` on `Total expenditure`) + Before/After Distribution Plots (`doc/05_...`).
 - **Step 5:** Descriptive Statistics, `scipy.stats` Correlations & Hypothesis Tests, and 4+ Publication-Grade Seaborn/Matplotlib Charts (`doc/06_...`).
