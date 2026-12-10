@@ -103,6 +103,23 @@ Created the `doc/` workspace folder containing:
 
 ---
 
+## Step 5 — Exploratory Data Analysis, `scipy.stats` Inference & 5 Honest Visualizations (Completed: 10 Dec 2026)
+
+### What We Did
+1. Added **Section 4** (Cells 19–27) to [notebook.ipynb](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/notebook.ipynb):
+   - **Descriptive & Normality Audit (`Table 4A`):** Reported `Mean`, `SD`, `Median`, `IQR`, `Min`, `Max`, `Skewness`, and Shapiro-Wilk normality $p$-values across 9 key features (`n = 2,928`), justifying non-parametric rank methods alongside parametric metrics.
+   - **Multi-Level Correlations & Imputation Sensitivity (`Table 4B`):** Tested drivers against `life_expectancy` across the full panel (`n = 2,928`), independent 16-year country averages (`n = 183`), and pre-imputation observed rows (`PM2.5` $\rho_{\text{country}} = -0.403, p = 1.56 \times 10^{-8}$; `Hospital beds` $\rho_{\text{country}} = +0.625, p = 3.07 \times 10^{-21}$ [observed-only $\rho = +0.409$]; `Healthcare expenditure` $\rho_{\text{country}} = +0.372, p = 2.18 \times 10^{-7}$ [observed-only $\rho = +0.294$]; `Urbanization` $\rho_{\text{country}} = +0.694, p = 1.13 \times 10^{-27}$).
+   - **Group Hypothesis Tests (`scipy.stats.kruskal` & `mannwhitneyu`):**
+     - *Test 1 (`kruskal`):* `11.55`-year median `life_expectancy` drop from `Low PM2.5 (<15 µg/m³)` (`75.40` yrs) to `High PM2.5 (>35 µg/m³)` (`63.85` yrs), `H = 462.67, p = 3.40e-101, epsilon^2 = 0.158`.
+     - *Test 2 (`mannwhitneyu` Healthcare Buffering):* Inside high-`PM2.5` settings (`>= 21.79 µg/m³`, `n = 1,464`), **Strong Healthcare Capacity** countries achieve **`+8.30` extra median years** (`72.50` vs. `64.20` yrs, `U = 342,570.0, p = 7.04e-36`; and **`+5.50` years** using `total_expenditure >= 5.78%` alone, `p = 9.90e-10`).
+   - **Plain-Language Findings & 5 Publication-Grade Charts (Exceeding 4-Chart Minimum):** Paired every finding with an exact quantitative number + methodological limitation, and rendered **Charts 1–5** with explicit axis units, sample sizes `n`, and colorblind-safe Okabe-Ito / teal-rose palettes.
+2. Documented every statistical test, chart design decision, and TA oral Q&A in [06_code_explained_step5_statistics_and_visualizations.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/06_code_explained_step5_statistics_and_visualizations.md).
+
+### How We Verified Step 5
+- Executed all 27 cells of [notebook.ipynb](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/notebook.ipynb) top-to-bottom from a fresh Jupyter kernel (`nbconvert --execute`) in `17s` with exit code `0`, confirming all statistical tables and all 5 embedded PNG visualizations rendered cleanly without warnings or errors.
+
+---
+
 ## Running AI-Use Log (Ready for Final Report Appendix)
 
 > Per Section 5 of the guidelines, keep this table updated so you can paste or adapt it directly into the **AI-Use Log Appendix** of your final report.
@@ -113,11 +130,11 @@ Created the `doc/` workspace folder containing:
 | Step 2 (9 Dec 2026) | Antigravity AI Assistant | Structure Section 1 of `notebook.ipynb`: offline-first JSON-to-DataFrame loader and reusable pre-cleaning data-audit functions (`summarize_datasets_audit`, `build_column_audit_table`). | Verified `# AI-assisted` comments on code cells, confirmed raw types/nulls/aggregates were kept uncleaned for an honest baseline audit, and used `repr(col)` so trailing/double whitespace defects in WHO headers are explicitly visible. | Executed `notebook.ipynb` from a clean Jupyter kernel (`nbconvert --execute`) and verified counts (`2,938 × 22` WHO rows, `8` header space defects, `2,563` missing WHO cells, `79` WB aggregates, `30` unmatched country names). |
 | Step 3 (10 Dec 2026) | Antigravity AI Assistant | Build Section 2 programmatic cleaning pipeline (regex header/string standardization, dtype/date casting, `1.5*IQR` vs. domain outlier cleaning, World Bank aggregate filtering, two-stage country-name harmonization, and `one_to_one` merge). | Replaced blind `1.5*IQR` row deletion with targeted domain-bound `NaN` recoding (`infant_deaths > 1000`, `bmi` outside `[10, 60]`, `0.0` HDI/schooling sentinels) after seeing `1.5*IQR` missed `BMI = 1.0` while flagging real HIV-crisis life expectancy rows; verified all 26 full-panel country mappings. | Ran full clean-kernel execution (`nbconvert --execute`), verified `2,928 / 2,928` (`100.0%`) harmonized row match (`vs. 416 rows lost naively`), `validate="one_to_one"` success, and inspected Before-vs-After Audit Tables 2A & 2B. |
 | Step 4 (10 Dec 2026) | Antigravity AI Assistant | Build Section 3 missingness visualization (`missingno`), MAR stratification audit, 5-strategy imputation benchmark (`Listwise Deletion`, `SimpleImputer` mean/median, `Unscaled KNNImputer`, `Scaled KNNImputer`) with `15%` holdout validation (`seed=42`), and Before-vs-After KDE/boxplot figure. | Added `StandardScaler` + inverse transform around `KNNImputer` and included `Unscaled KNNImputer` as a control after verifying unscaled `population`/`gdp` degraded MAE (`2.0465` unscaled vs. `0.8342` scaled); preserved `*_was_imputed` flags for ethics auditing. | Executed full notebook from clean kernel (`nbconvert --execute`), inspected `2015` country sanity checks (`Egypt`, `Sweden`, `USA`), verified KDE/boxplot charts, and confirmed `merged_cleaned_imputed.csv` has `0` missing values. |
+| Step 5 (10 Dec 2026) | Antigravity AI Assistant | Build Section 4 descriptive summary, `scipy.stats` tests (`shapiro`, `pearsonr`, `spearmanr`, `kruskal`, `mannwhitneyu`), and 5 Matplotlib/Seaborn visualizations answering the research question. | Added `n = 183` country-average correlations (eliminating 16-year repeated-measures inflation) and pre-imputation observed-only sensitivity checks (`hospital_beds` $\rho = +0.409$ observed vs. $+0.577$ imputed); verified explicit units on every chart axis. | Ran clean-kernel notebook execution (`nbconvert --execute`), verified all test statistics against standalone `scipy.stats` validation, and checked all 5 rendered PNG figures. |
 
 ---
 
 ## Upcoming Steps (Pending Your Approval Before Each Step)
-- **Step 5:** Descriptive Statistics, `scipy.stats` Correlations & Hypothesis Tests (plain-language interpretation), and 4+ Publication-Grade Seaborn/Matplotlib Charts (`doc/06_...`).
-- **Step 6:** Dataset- & Pipeline-Specific Ethics Audit (naming exact columns, groups, and decisions), Clean-Room `Restart & Run All` Check, and Report/Presentation Guide (`doc/07_...`).
+- **Step 6 (Final Step):** Dataset- & Pipeline-Specific Ethics Audit (naming exact columns, groups, and decisions), Final 22-Point Clean-Room `Restart & Run All` Verification, and Team Report/Presentation Blueprint (`doc/07_...`).
 - **Step 5:** Descriptive Statistics, `scipy.stats` Correlations & Hypothesis Tests, and 4+ Publication-Grade Seaborn/Matplotlib Charts (`doc/06_...`).
 - **Step 6:** Dataset- & Pipeline-Specific Ethics Audit (naming exact columns, groups, and decisions), Clean-Room `Restart & Run All` Check, and Report Outline (`doc/07_...`).
