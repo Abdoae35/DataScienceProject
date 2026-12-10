@@ -69,6 +69,40 @@ Created the `doc/` workspace folder containing:
 
 ---
 
+## Step 3 — Programmatic Cleaning, Country Harmonization, Merging & Post-Clean Audit (Completed: 10 Dec 2026)
+
+### What We Did
+1. Added **Section 2** (Cells 7–13) to [notebook.ipynb](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/notebook.ipynb):
+   - **Cleaned Source A (WHO CSV):** Regex-normalized all 22 headers into `snake_case` (`8` space defects $\rightarrow$ `0`), cleaned strings, cast `year` (`int64`), built `record_date` (`datetime64`), cast `status` (`category`), logged and removed `10` single-year (`2013`) microstate rows missing target `life_expectancy`, audited `1.5 * IQR` flags vs. domain bounds, and converted impossible unit/sentinel errors to `NaN` (`13` cells `infant_deaths > 1000`, `16` cells `under_five_deaths > 1000`, `629` cells `bmi` outside `[10, 60]`, `130` cells `income_composition_of_resources == 0.0`, `26` cells `schooling == 0.0`).
+   - **Cleaned Source B (World Bank JSONs):** Removed `79` non-country regional/income aggregates (`region_id == "NA"`), cast `date` (`str`) $\rightarrow$ `year` (`int64`), asserted physical bounds, and merged `pm25_ug_m3`, `urbanization_pct`, `hospital_beds_per_1000`, `wb_region`, and `wb_income_level` into a clean `3,472 × 8` panel across `217` sovereign countries.
+   - **Harmonized Country Names & Merged 1-to-1:** Built `harmonize_who_country_name` combining Unicode NFKD accent stripping, regex prefix/parenthetical cleanup, and an explicit 22-country geopolitical lookup map — rescuing `416` rows (`26` countries) that fail a naive join and achieving **100.0% match coverage (`2,928 / 2,928` rows)** via `pd.merge(..., validate="one_to_one")`.
+   - **Generated Before-vs-After Data Audit Tables & Checkpoint:** Rendered **Table 2A** (5-stage Before vs. After dataset comparison) and **Table 2B** (30-column merged dataset audit), and saved [merged_cleaned_pre_imputation.csv](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/data/processed/merged_cleaned_pre_imputation.csv).
+2. Documented every cell, regex, outlier decision, and TA oral Q&A in [04_code_explained_step3_cleaning_and_merging.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/04_code_explained_step3_cleaning_and_merging.md).
+
+### How We Verified Step 3
+- Executed all 13 cells of [notebook.ipynb](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/notebook.ipynb) top-to-bottom from a fresh Jupyter kernel (`jupyter nbconvert --to notebook --execute --inplace`) with exit code `0`, `0` unmatched countries, `0` header defects, `0` duplicate keys, and verified the integrated `Egypt (2014)` row across both sources.
+
+---
+
+## Step 4 — Missing-Value Visualization, Imputation Benchmark & Before/After Distribution Plot (Completed: 10 Dec 2026)
+
+### What We Did
+1. Added **Section 3** (Cells 14–18) to [notebook.ipynb](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/notebook.ipynb):
+   - **Visualized & Diagnosed Missingness (`missingno`):** Rendered a 2-panel `missingno.bar` + `missingno.matrix` figure sorted by `(year, wb_income_level)` and proved missingness is structured **MAR** (not MCAR): `181 / 226` (`80.1%`) of missing `total_expenditure` values occur in `year == 2015` (`98.91%` missing in 2015), `45 / 226` occur in conflict/isolated nations (`North Korea 16/16`, `Somalia 16/16`, `South Sudan 13/16`), and `Low income` countries face `16.50%` missing `total_expenditure` (vs. `6.25%` in `High income`) and `68.00%` missing `hospital_beds_per_1000` (vs. `10.20%` in `High income`).
+   - **Compared 5 Strategies on `total_expenditure` + `15%` Masked Holdout Validation (`n = 405`, `RANDOM_SEED = 42`):**
+     - `Listwise Deletion (all columns)`: retains only `823 / 2,928` rows (`28.1%`) and shrinks variance by `-22.23%`.
+     - `SimpleImputer(mean)`: `MAE = 1.8223`, `RMSE = 2.3420`, variance shift `-7.72%`.
+     - `SimpleImputer(median)`: `MAE = 1.8212`, `RMSE = 2.3509`, variance shift `-7.68%` (forces Egypt, Sweden, and USA to `5.75%` in `2015`).
+     - `Unscaled KNNImputer(k=5)`: `MAE = 2.0465`, `RMSE = 2.7071` (proves raw `population`/`gdp` scales distort Euclidean neighbor matching without `StandardScaler`).
+     - **`Scaled KNNImputer(StandardScaler + k=5, weights="distance")` (Selected Winner):** **`MAE = 0.8342` (`54.2%` error reduction vs. `SimpleImputer`)**, **`RMSE = 1.3687`**, and minimal variance shift (**`-2.67%`**).
+   - **Rendered Before-vs-After Distribution Plot & Exported Final Dataset:** Generated a 2-panel KDE density overlay + comparative boxplot figure with explicit `% of Total Government Expenditure` units, added `total_expenditure_was_imputed` and `hospital_beds_was_imputed` audit flags for Step 6 Ethics, verified `0` remaining numeric `NaN`s, and exported [merged_cleaned_imputed.csv](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/data/processed/merged_cleaned_imputed.csv) (`2,928` rows × `32` columns).
+2. Documented every cell, formula, validation test, and TA oral Q&A in [05_code_explained_step4_missing_values_and_imputation.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/05_code_explained_step4_missing_values_and_imputation.md).
+
+### How We Verified Step 4
+- Executed all 18 cells of [notebook.ipynb](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/notebook.ipynb) top-to-bottom from a fresh Jupyter kernel (`nbconvert --execute`) with exit code `0`, verified both embedded PNG figures rendered cleanly, and confirmed `merged_cleaned_imputed.csv` has shape `(2,928, 32)` with `0` `NaN` values.
+
+---
+
 ## Running AI-Use Log (Ready for Final Report Appendix)
 
 > Per Section 5 of the guidelines, keep this table updated so you can paste or adapt it directly into the **AI-Use Log Appendix** of your final report.
@@ -77,11 +111,13 @@ Created the `doc/` workspace folder containing:
 |---|---|---|---|---|
 | Step 1 (9 Dec 2026) | Antigravity AI Assistant | Write a batch Python script (`fetch_data.py`) to download and locally cache the WHO Life Expectancy CSV and World Bank REST API v2 indicators (`EN.ATM.PM25.MC.M3`, `SP.URB.TOTL.IN.ZS`, `SH.MED.BEDS.ZS`, and country metadata) for 2000–2015 without per-row API calls or hardcoded absolute paths. | Verified relative `Path(__file__).resolve().parent / "data" / "raw"` paths, ensured `# AI-assisted` header comment is present, and added payload validation (`has_valid_wb_records`) to confirm non-null indicator values before saving. | Ran `fetch_data.py` once online to populate `data/raw/`, audited row counts (`2,938` CSV rows; `4,256` JSON records per indicator), and re-ran offline to confirm `[CACHE HIT]` behavior with zero network calls. |
 | Step 2 (9 Dec 2026) | Antigravity AI Assistant | Structure Section 1 of `notebook.ipynb`: offline-first JSON-to-DataFrame loader and reusable pre-cleaning data-audit functions (`summarize_datasets_audit`, `build_column_audit_table`). | Verified `# AI-assisted` comments on code cells, confirmed raw types/nulls/aggregates were kept uncleaned for an honest baseline audit, and used `repr(col)` so trailing/double whitespace defects in WHO headers are explicitly visible. | Executed `notebook.ipynb` from a clean Jupyter kernel (`nbconvert --execute`) and verified counts (`2,938 × 22` WHO rows, `8` header space defects, `2,563` missing WHO cells, `79` WB aggregates, `30` unmatched country names). |
+| Step 3 (10 Dec 2026) | Antigravity AI Assistant | Build Section 2 programmatic cleaning pipeline (regex header/string standardization, dtype/date casting, `1.5*IQR` vs. domain outlier cleaning, World Bank aggregate filtering, two-stage country-name harmonization, and `one_to_one` merge). | Replaced blind `1.5*IQR` row deletion with targeted domain-bound `NaN` recoding (`infant_deaths > 1000`, `bmi` outside `[10, 60]`, `0.0` HDI/schooling sentinels) after seeing `1.5*IQR` missed `BMI = 1.0` while flagging real HIV-crisis life expectancy rows; verified all 26 full-panel country mappings. | Ran full clean-kernel execution (`nbconvert --execute`), verified `2,928 / 2,928` (`100.0%`) harmonized row match (`vs. 416 rows lost naively`), `validate="one_to_one"` success, and inspected Before-vs-After Audit Tables 2A & 2B. |
+| Step 4 (10 Dec 2026) | Antigravity AI Assistant | Build Section 3 missingness visualization (`missingno`), MAR stratification audit, 5-strategy imputation benchmark (`Listwise Deletion`, `SimpleImputer` mean/median, `Unscaled KNNImputer`, `Scaled KNNImputer`) with `15%` holdout validation (`seed=42`), and Before-vs-After KDE/boxplot figure. | Added `StandardScaler` + inverse transform around `KNNImputer` and included `Unscaled KNNImputer` as a control after verifying unscaled `population`/`gdp` degraded MAE (`2.0465` unscaled vs. `0.8342` scaled); preserved `*_was_imputed` flags for ethics auditing. | Executed full notebook from clean kernel (`nbconvert --execute`), inspected `2015` country sanity checks (`Egypt`, `Sweden`, `USA`), verified KDE/boxplot charts, and confirmed `merged_cleaned_imputed.csv` has `0` missing values. |
 
 ---
 
 ## Upcoming Steps (Pending Your Approval Before Each Step)
-- **Step 3:** Programmatic Cleaning of Source A (WHO CSV) & Source B (World Bank JSONs) + Country Name Harmonization + Programmatic Merge + Post-Cleaning Data Audit Table (`doc/04_...`).
-- **Step 4:** Missing-Value Visualization (`missingno`) & Imputation Benchmark (`Deletion` vs `SimpleImputer` vs scaled `KNNImputer` on `Total expenditure`) + Before/After Distribution Plots (`doc/05_...`).
+- **Step 5:** Descriptive Statistics, `scipy.stats` Correlations & Hypothesis Tests (plain-language interpretation), and 4+ Publication-Grade Seaborn/Matplotlib Charts (`doc/06_...`).
+- **Step 6:** Dataset- & Pipeline-Specific Ethics Audit (naming exact columns, groups, and decisions), Clean-Room `Restart & Run All` Check, and Report/Presentation Guide (`doc/07_...`).
 - **Step 5:** Descriptive Statistics, `scipy.stats` Correlations & Hypothesis Tests, and 4+ Publication-Grade Seaborn/Matplotlib Charts (`doc/06_...`).
 - **Step 6:** Dataset- & Pipeline-Specific Ethics Audit (naming exact columns, groups, and decisions), Clean-Room `Restart & Run All` Check, and Report Outline (`doc/07_...`).
