@@ -39,14 +39,13 @@ Include a clear table listing every team member (`5–7` students), their exact 
 
 Per **Section 6**, every member **must speak** and **answer at least one question** about the code and methodology. Rehearse with a stopwatch to finish at **11:30–11:45** (never exceed 12:00!).
 
-| Time | Segment | Speaker (5–7 Member Mapping) | Key Content to Show |
+| Time | Segment | Speaker (5-Member Team) | Key Content to Show |
 |---|---|---|---|
-| `0:00 – 1:30` | **1. Hook, Research Question & Data Sources** | **Member 1** | Motivation, testable question ($H_0/H_1$), WHO CSV (`2,938 × 22`) + World Bank batch API (`PM2.5`, `Urbanization`, `Hospital Beds`), offline local cache rule. |
-| `1:30 – 3:30` | **2. Cleaning & Country Harmonization** | **Member 2** *(split with **Member 3** if 6–7)* | 8 broken headers $\rightarrow$ 0, why domain rules beat blind `1.5*IQR` (`BMI` & HIV-crisis examples), removing 79 WB aggregates, rescuing `416` rows (`26` countries) via Unicode/regex + lookup map (`Table 2A`). |
-| `3:30 – 5:30` | **3. Missingness & Imputation Benchmark** | **Member 3 or 4** | `missingno` chart (`80.1%` of missing expenditure in `2015`; `68%` missing beds in Low-Income), `15%` holdout test (`Scaled KNN` `MAE = 0.834` vs. `SimpleImputer` `1.821` vs. `Unscaled KNN` `2.047`), Before/After KDE spike plot. |
-| `5:30 – 8:00` | **4. Statistical Findings & Charts 1–5** | **Member 4 or 5** *(split with **Member 6** if 6–7)* | Non-normality $\rightarrow$ Spearman/Kruskal/Mann-Whitney; `11.55`-yr `PM2.5` drop (`Chart 2`); `+8.30`-yr Healthcare Buffering violin plot (`Chart 4`); 16-year inequality trend (`Chart 5`) — **state 1 limitation per finding!** |
-| `8:00 – 9:45` | **5. Dataset & Pipeline Ethics** | **Member 5 or 6/7** | `Table 5A/5B`: `10` excluded SIDS microstates, `Somalia`/`North Korea` `100%` imputed health spending, `36.1%` High-Income `bmi > 60` recoding, ecological fallacy in rural vs. capital hospital beds. |
-| `9:45 – 11:45` | **6. Live Notebook Demo (2 Minutes)** | **Final Speaker** | Have `notebook.ipynb` already open locally! Scroll smoothly to show `[LOCAL CACHE]` loading, run Cell 11 (`Egypt 2014` merged row + `validate="one_to_one"`), and run Cell 21/26 (`Mann-Whitney buffering test` + `Chart 4`) live in `< 5` seconds! *(Keep static backup screenshots in slides just in case projector/laptop lags.)* |
+| `0:00 – 2:00` | **1. Hook, Research Question & Data Sources** | **Abdelrahman Ayman** | Motivation, testable question ($H_0/H_1$), WHO CSV (`2,938 × 22`) + World Bank batch API (`PM2.5`, `Urbanization`, `Hospital Beds`), offline local cache rule. |
+| `2:00 – 4:15` | **2. Cleaning, Audit & Country Harmonization** | **Hatem Aiman & Karim Hammad** *(~1m10s each)* | **Karim:** 8 broken headers $\rightarrow$ 0, why domain rules beat blind `1.5*IQR` (`BMI` & HIV-crisis examples).<br>**Hatem:** Removing 79 WB aggregates, rescuing `416` rows (`26` countries) via Unicode/regex + lookup map (`Table 2A`). |
+| `4:15 – 6:30` | **3. Missingness & Imputation Benchmark** | **Momen Alaa** | `missingno` chart (`80.1%` of missing expenditure in `2015`; `68%` missing beds in Low-Income), `15%` holdout test (`Scaled KNN` `MAE = 0.834` vs. `SimpleImputer` `1.821` vs. `Unscaled KNN` `2.047`), Before/After KDE spike plot. |
+| `6:30 – 9:30` | **4. Statistical Findings, Charts 1–5 & Ethics** | **Momen Alaa & Yousef Sharaf** | Non-normality $\rightarrow$ Spearman/Kruskal/Mann-Whitney; `11.55`-yr `PM2.5` drop (`Chart 2`); `+8.30`-yr Healthcare Buffering violin plot (`Chart 4`); 16-year inequality trend (`Chart 5`); **Ethics (`Tables 5A/5B`)**: `10` excluded SIDS microstates, `Somalia`/`North Korea` synthesis, `36.1%` High-Income `bmi > 60` recoding, ecological fallacy. |
+| `9:30 – 11:45` | **5. Live Notebook Demo (2 Minutes)** | **Yousef Sharaf** | Have `notebook.ipynb` already open locally! Scroll smoothly to show `[LOCAL CACHE]` loading, run Cell 11 (`Egypt 2014` merged row + `validate="one_to_one"`), and run Cell 21/26 (`Mann-Whitney buffering test` + `Chart 4`) live in `< 5` seconds! *(Keep static backup screenshots in slides just in case projector/laptop lags.)* |
 
 ---
 

@@ -24,5 +24,9 @@ This `doc/` folder sits **outside** the submission folder (`public-health-enviro
    - Your team's **8–10 Page Report Writing Blueprint** (page budgets, verified numbers + limitations, chart placements, AI-Use Log & Contribution appendices), **12-Minute Live Presentation + Demo Script**, and **15-Mark TA Oral Defense Study Sheet**.
 10. [09_final_22_point_submission_checklist.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/09_final_22_point_submission_checklist.md)
    - Item-by-item verification of all **22 checkboxes** from **Section 9 ("Before you submit", Page 4)** of the guidelines.
+11. `report_builder/` — Automated 8–10 Page PDF Report Layout & Compiler:
+   - [team_report_sections.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/report_builder/team_report_sections.md) — Editable file where each teammate writes their own prose (obeying Section 5's ban on submitting AI-written report text as your own).
+   - [compile_report_pdf.py](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/report_builder/compile_report_pdf.py) — Compiles your prose + all 7 extracted figures + all 9 tables + Appendices A & B into `public-health-environment/report.pdf` while enforcing the 8–10 page main-body rule.
+   - [report_scaffold_preview.pdf](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/report_builder/report_scaffold_preview.pdf) — Ready-to-view 9-page main report + 1-page Appendices PDF layout preview.
 
 *(As we build `notebook.ipynb` in upcoming steps — Cleaning, Merging, Imputation, Statistics, Charts, and Ethics — a matching numbered guide `03_...`, `04_...`, etc. will be added here for every code section!)*

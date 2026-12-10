@@ -1,5 +1,7 @@
 # CS414 Semester Project — Track 8: Public Health, Hospital Capacity & Environment
 
+**Team Members (5 Students):** Abdelrahman Ayman · Hatem Aiman · Karim Hammad · Momen Alaa · Yousef Sharaf
+
 ## 1. Project Description
 An end-to-end data science investigation examining how **healthcare investment and hospital capacity** (`Total expenditure`, `Hospital beds per 1,000 people`), **urbanization** (`Urban population %`), and **ambient air pollution** (`PM2.5` exposure in `µg/m³`) relate to national **Life Expectancy** across ~193 countries from **2000 to 2015**.
 
