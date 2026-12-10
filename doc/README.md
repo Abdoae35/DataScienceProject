@@ -22,5 +22,7 @@ This `doc/` folder sits **outside** the submission folder (`public-health-enviro
    - Complete cell-by-cell and line-by-line guide to **Section 5 of [notebook.ipynb](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/notebook.ipynb)** (Quantitative Subgroup Bias Audit using `*_was_imputed` flags, Conflict-State Synthesis Check, and the 4 Column-Group-Decision Ethics Pillars), plus TA "What-If" oral exam Q&A.
 9. [08_report_presentation_and_oral_defense_blueprint.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/08_report_presentation_and_oral_defense_blueprint.md)
    - Your team's **8–10 Page Report Writing Blueprint** (page budgets, verified numbers + limitations, chart placements, AI-Use Log & Contribution appendices), **12-Minute Live Presentation + Demo Script**, and **15-Mark TA Oral Defense Study Sheet**.
+10. [09_final_22_point_submission_checklist.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/09_final_22_point_submission_checklist.md)
+   - Item-by-item verification of all **22 checkboxes** from **Section 9 ("Before you submit", Page 4)** of the guidelines.
 
 *(As we build `notebook.ipynb` in upcoming steps — Cleaning, Merging, Imputation, Statistics, Charts, and Ethics — a matching numbered guide `03_...`, `04_...`, etc. will be added here for every code section!)*
