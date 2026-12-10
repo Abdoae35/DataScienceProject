@@ -120,9 +120,25 @@ Created the `doc/` workspace folder containing:
 
 ---
 
-## Running AI-Use Log (Ready for Final Report Appendix)
+## Step 6 — Dataset-Specific Ethics Audit, Clean-Room Verification & Submission Blueprint (Completed: 10 Dec 2026)
 
-> Per Section 5 of the guidelines, keep this table updated so you can paste or adapt it directly into the **AI-Use Log Appendix** of your final report.
+### What We Did
+1. Added **Section 5 (Ethics & Pipeline-Induced Bias Audit)** and **Section 6 (Conclusion)** (Cells 28–30) to [notebook.ipynb](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/notebook.ipynb):
+   - **Table 5A (Subgroup Imputation & Recoding Audit):** Quantified exact imputation rates across World Bank income groups (`68.0%` of `Low income` `hospital_beds_per_1000` imputed vs. `10.2%` in `High income`), proved `Scaled KNNImputer` preserved the `Low income` bed median (`0.74` vs. `0.74` observed, avoiding the `3.8x` distortion to `2.84` under `SimpleImputer`), and revealed that our `bmi > 60` cleaning threshold masked `36.1%` of `High income` rows due to WHO/Kaggle overweight-prevalence mislabelling.
+   - **Table 5B (Fragile & Conflict States Audit):** Highlighted `Democratic People's Republic of Korea` (`16/16` yrs imputed, mean `5.84%`), `Somalia` (`16/16` yrs, mean `4.61%`), and `South Sudan` (`13/16` yrs, mean `4.43%`).
+   - **Structured 4-Pillar Ethics Matrix:** Explicitly named **exact columns**, **affected groups** (including the `10` excluded SIDS/European microstates and rural/peri-urban communities), and **pipeline decisions** alongside privacy, consent, and ecological-fallacy risks.
+2. Updated [README.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/README.md) with complete folder inventory and clean-kernel run instructions.
+3. Added [07_code_explained_step6_ethics_audit.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/07_code_explained_step6_ethics_audit.md) and [08_report_presentation_and_oral_defense_blueprint.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/08_report_presentation_and_oral_defense_blueprint.md) (8–10 page student report blueprint, 12-minute live presentation + demo timing plan, and 15-mark TA oral defense sheet).
+
+### How We Verified Step 6 (Full 22-Point Hygiene Pass)
+- Executed all 30 cells (`18` code cells, `12` markdown cells) of [notebook.ipynb](file:///Users/macbookpro/Desktop/DataSciencePRoject/public-health-environment/notebook.ipynb) top-to-bottom from a fresh Jupyter kernel (`nbconvert --execute`) in `24s` with `0` errors and `7` embedded PNG figures.
+- Cryptographically verified all 5 files in `data/raw/` match their original Step 1 SHA-256 checksums (`100%` untouched), confirmed `0` hardcoded OS paths, `0` Google Drive mounts, `0` API keys, and verified `# AI-assisted` disclosure comments on every code cell.
+
+---
+
+## Complete AI-Use Log (Ready for Final Report Appendix A)
+
+> Per Section 5 of the guidelines, paste or adapt this complete disclosure table directly into **Appendix A (AI-Use Log)** of your team's 8–10 page `report.pdf`.
 
 | Step / Date | AI Tool Used | Task Requested | What We Checked / Modified | How We Verified It |
 |---|---|---|---|---|
@@ -131,10 +147,13 @@ Created the `doc/` workspace folder containing:
 | Step 3 (10 Dec 2026) | Antigravity AI Assistant | Build Section 2 programmatic cleaning pipeline (regex header/string standardization, dtype/date casting, `1.5*IQR` vs. domain outlier cleaning, World Bank aggregate filtering, two-stage country-name harmonization, and `one_to_one` merge). | Replaced blind `1.5*IQR` row deletion with targeted domain-bound `NaN` recoding (`infant_deaths > 1000`, `bmi` outside `[10, 60]`, `0.0` HDI/schooling sentinels) after seeing `1.5*IQR` missed `BMI = 1.0` while flagging real HIV-crisis life expectancy rows; verified all 26 full-panel country mappings. | Ran full clean-kernel execution (`nbconvert --execute`), verified `2,928 / 2,928` (`100.0%`) harmonized row match (`vs. 416 rows lost naively`), `validate="one_to_one"` success, and inspected Before-vs-After Audit Tables 2A & 2B. |
 | Step 4 (10 Dec 2026) | Antigravity AI Assistant | Build Section 3 missingness visualization (`missingno`), MAR stratification audit, 5-strategy imputation benchmark (`Listwise Deletion`, `SimpleImputer` mean/median, `Unscaled KNNImputer`, `Scaled KNNImputer`) with `15%` holdout validation (`seed=42`), and Before-vs-After KDE/boxplot figure. | Added `StandardScaler` + inverse transform around `KNNImputer` and included `Unscaled KNNImputer` as a control after verifying unscaled `population`/`gdp` degraded MAE (`2.0465` unscaled vs. `0.8342` scaled); preserved `*_was_imputed` flags for ethics auditing. | Executed full notebook from clean kernel (`nbconvert --execute`), inspected `2015` country sanity checks (`Egypt`, `Sweden`, `USA`), verified KDE/boxplot charts, and confirmed `merged_cleaned_imputed.csv` has `0` missing values. |
 | Step 5 (10 Dec 2026) | Antigravity AI Assistant | Build Section 4 descriptive summary, `scipy.stats` tests (`shapiro`, `pearsonr`, `spearmanr`, `kruskal`, `mannwhitneyu`), and 5 Matplotlib/Seaborn visualizations answering the research question. | Added `n = 183` country-average correlations (eliminating 16-year repeated-measures inflation) and pre-imputation observed-only sensitivity checks (`hospital_beds` $\rho = +0.409$ observed vs. $+0.577$ imputed); verified explicit units on every chart axis. | Ran clean-kernel notebook execution (`nbconvert --execute`), verified all test statistics against standalone `scipy.stats` validation, and checked all 5 rendered PNG figures. |
+| Step 6 (10 Dec 2026) | Antigravity AI Assistant | Build Section 5 programmatic subgroup ethics audit (`Table 5A` & `Table 5B`) comparing pre- vs. post-imputation medians across income tiers and conflict states, and perform automated pre-submission reproducibility audit. | Used `*_was_imputed` flags to expose `36.1%` High-Income `bmi > 60` recoding bias and `100%` synthesized healthcare expenditure in `Somalia` and `North Korea`; ensured all report prose remains 100% student-authored per Section 5 policy. | Executed all 30 cells from a fresh Jupyter kernel (`0` errors), verified SHA-256 integrity of `data/raw/`, and checked `0` absolute paths or API keys. |
 
 ---
 
-## Upcoming Steps (Pending Your Approval Before Each Step)
-- **Step 6 (Final Step):** Dataset- & Pipeline-Specific Ethics Audit (naming exact columns, groups, and decisions), Final 22-Point Clean-Room `Restart & Run All` Verification, and Team Report/Presentation Blueprint (`doc/07_...`).
+## Remaining Human-Only Tasks for Your Team (Before Zipping & Submitting From 12 Dec 2026)
+1. **Write `report.pdf` (8–10 pages + Appendices A & B)** in your team's own words following [08_report_presentation_and_oral_defense_blueprint.md](file:///Users/macbookpro/Desktop/DataSciencePRoject/doc/08_report_presentation_and_oral_defense_blueprint.md), export it as `report.pdf`, and place it inside `public-health-environment/report.pdf`.
+2. **Compress `public-health-environment/` into a single `.zip` file** for submission.
+3. **Rehearse the 12-minute presentation + 2-minute live notebook demo** and review `doc/01_...` through `doc/08_...` so every member aces the **15-mark TA oral Q&A** — and submit each student's **confidential peer evaluation**.
 - **Step 5:** Descriptive Statistics, `scipy.stats` Correlations & Hypothesis Tests, and 4+ Publication-Grade Seaborn/Matplotlib Charts (`doc/06_...`).
 - **Step 6:** Dataset- & Pipeline-Specific Ethics Audit (naming exact columns, groups, and decisions), Clean-Room `Restart & Run All` Check, and Report Outline (`doc/07_...`).

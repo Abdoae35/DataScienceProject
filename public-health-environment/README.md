@@ -19,24 +19,27 @@ All raw files were retrieved programmatically on **9 December 2026** via [fetch_
 ```text
 public-health-environment/
   README.md            # Project overview, provenance links & licences, run instructions
-  requirements.txt     # Python package dependencies
+  requirements.txt     # Tested Python package versions
   fetch_data.py        # One-time batch raw data downloader (caches untouched files in data/raw/)
-  notebook.ipynb       # Full reproducible data science pipeline (to be built in subsequent steps)
+  notebook.ipynb       # Complete reproducible analysis (Sections 1–5: Audit, Cleaning, Merge, Imputation, Stats/Viz, Ethics)
+  report.pdf           # Final 8–10 page team report + Appendices (AI-Use Log & Member Contributions) [add before zipping]
   data/
-    raw/               # Untouched raw CSV and cached World Bank JSON payloads (never manually edited)
-    processed/         # Cleaned, harmonized, merged, and imputed outputs produced by notebook.ipynb
+    raw/               # Untouched raw WHO CSV and cached World Bank JSON payloads (never manually edited)
+    processed/         # Pipeline outputs: merged_cleaned_pre_imputation.csv & merged_cleaned_imputed.csv
 ```
 
-## 4. How to Run
-1. Install dependencies:
+## 4. How to Run Reproducibly (`Restart & Run All`)
+1. Keep `notebook.ipynb` and `data/` in this same directory (`public-health-environment/`) so all relative `data/raw/` and `data/processed/` paths resolve automatically (in Google Colab, upload the `data/` folder into the session workspace rather than mounting Google Drive).
+2. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-2. *(Optional if `data/raw/` is already populated)* Fetch raw datasets via batch requests:
+3. *(Optional — `data/raw/` is already populated and cached locally)* To re-verify or fetch raw batch datasets:
    ```bash
    python3 fetch_data.py
    ```
-3. Launch Jupyter and run all cells top-to-bottom (`Kernel -> Restart Kernel and Run All Cells`):
+4. Launch Jupyter and execute from a clean state (**Kernel → Restart Kernel and Run All Cells**):
    ```bash
    jupyter notebook notebook.ipynb
    ```
+   All 30 cells run top-to-bottom offline with fixed seed `RANDOM_SEED = 42` and zero errors.
