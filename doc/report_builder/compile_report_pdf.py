@@ -567,16 +567,16 @@ def compile_pdf(output_path: Path, sections: dict[str, str]) -> tuple[int, int]:
     )
     story.append(
         make_styled_table(
-            ["Step / Date", "Tool", "Task Assisted", "Student Modifications & Checks", "Verification Performed"],
+            ["Tool", "Task Assisted", "Student Modifications & Checks", "Verification Performed"],
             [
-                ["Step 1 (9 Dec 2026)", "Antigravity AI", "Batch downloader `fetch_data.py` for WHO CSV & World Bank v2 JSONs", "Enforced relative `data/raw/` paths and non-null JSON payload assertions", "Verified offline `[CACHE HIT]` re-run and SHA-256 hashes of all 5 raw files"],
-                ["Step 2 (9 Dec 2026)", "Antigravity AI", "Section 1 offline loader & pre-cleaning audit functions", "Used `repr(col)` to expose 8 trailing/double-space WHO column headers", "Clean-kernel execution confirming `2,938×22` CSV, 79 WB aggregates, 30 mismatches"],
-                ["Step 3 (10 Dec 2026)", "Antigravity AI", "Section 2 cleaning, country harmonization & `one_to_one` merge", "Replaced blind `1.5*IQR` deletion with domain/sentinel `NaN` recoding; audited 26 mappings", "Verified `2,928/2,928` (100%) harmonized join vs. 416 rows lost naively"],
-                ["Step 4 (10 Dec 2026)", "Antigravity AI", "Section 3 `missingno` plots & 5-strategy imputation benchmark", "Added `StandardScaler` + `Unscaled KNN` control (`MAE 2.047` -> `0.834`); kept `*_was_imputed` flags", "Checked 2015 predictions (`Egypt`, `Sweden`, `USA`) & `0` remaining NaNs"],
-                ["Step 5 (10 Dec 2026)", "Antigravity AI", "Section 4 `scipy.stats` tests & 5 Seaborn/Matplotlib charts", "Added `n=183` country-mean & pre-imputation sensitivity correlations; verified axis units", "Cross-checked all statistics & 5 rendered PNG figures in clean kernel"],
-                ["Step 6 (10 Dec 2026)", "Antigravity AI", "Section 5 subgroup ethics audit & ReportLab PDF table/figure layout", "Exposed 36.1% High-Income `bmi` recoding bias & Somalia/North Korea synthesis; wrote report prose ourselves", "Ran 22-point hygiene audit (`0` errors, `0` absolute paths, `8–10` page main body check)"],
+                ["Antigravity AI", "Batch downloader `fetch_data.py` for WHO CSV & World Bank v2 JSONs", "Enforced relative `data/raw/` paths and non-null JSON payload assertions", "Verified offline `[CACHE HIT]` re-run and SHA-256 hashes of all 5 raw files"],
+                ["Antigravity AI", "Section 1 offline loader & pre-cleaning audit functions", "Used `repr(col)` to expose 8 trailing/double-space WHO column headers", "Clean-kernel execution confirming `2,938×22` CSV, 79 WB aggregates, 30 mismatches"],
+                ["Antigravity AI", "Section 2 cleaning, country harmonization & `one_to_one` merge", "Replaced blind `1.5*IQR` deletion with domain/sentinel `NaN` recoding; audited 26 mappings", "Verified `2,928/2,928` (100%) harmonized join vs. 416 rows lost naively"],
+                ["Antigravity AI", "Section 3 `missingno` plots & 5-strategy imputation benchmark", "Added `StandardScaler` + `Unscaled KNN` control (`MAE 2.047` -> `0.834`); kept `*_was_imputed` flags", "Checked 2015 predictions (`Egypt`, `Sweden`, `USA`) & `0` remaining NaNs"],
+                ["Antigravity AI", "Section 4 `scipy.stats` tests & 5 Seaborn/Matplotlib charts", "Added `n=183` country-mean & pre-imputation sensitivity correlations; verified axis units", "Cross-checked all statistics & 5 rendered PNG figures in clean kernel"],
+                ["Antigravity AI", "Section 5 subgroup ethics audit & ReportLab PDF table/figure layout", "Exposed 36.1% High-Income `bmi` recoding bias & Somalia/North Korea synthesis; wrote report prose ourselves", "Ran 22-point hygiene audit (`0` errors, `0` absolute paths, `8–10` page main body check)"],
             ],
-            [24, 21, 38, 45, 42],
+            [24, 46, 52, 48],
             styles,
         )
     )
